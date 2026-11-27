@@ -1,0 +1,31 @@
+{
+  "size": 33070985,
+  "sha256": "BB572F76B8395ACCF9616C7863DCB776B5D8DC4982E11E6BBE5C4EE125B2F4E5",
+  "built": "2026-11-27",
+  "screenshots": [
+    {
+      "src": "/toys/desktop-pet/hello.webp",
+      "caption": "바탕화면에 친구들이 떨어져서 인사해요"
+    },
+    {
+      "src": "/toys/desktop-pet/climb.webp",
+      "caption": "창 위를 걷고 벽을 타요"
+    },
+    {
+      "src": "/toys/desktop-pet/grow.webp",
+      "caption": "간식을 주면 쑥쑥 자라요"
+    },
+    {
+      "src": "/toys/desktop-pet/battle.webp",
+      "caption": "곡예도 하고 한판 승부도!"
+    },
+    {
+      "src": "/toys/desktop-pet/work.webp",
+      "caption": "뽀모도로·할 일·알림까지 든든한 비서"
+    },
+    {
+      "src": "/toys/desktop-pet/lineup.webp",
+      "caption": "16명의 친구 중에서 골라요"
+    }
+  ]
+}
