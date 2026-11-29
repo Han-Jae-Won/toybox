@@ -49,7 +49,18 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <footer className="border-t border-line">
           <div className="mx-auto max-w-5xl px-4 py-8 text-sm text-muted">
             <p>토이박스 · 작고 귀여운 PC 장난감 모음</p>
-            <p className="mt-1">모든 프로그램은 내 PC에서만 동작하고 개인 정보를 보내지 않아요.</p>
+            <p className="mt-1">내 기록은 내 PC에만 저장돼요. 인터넷은 관련 기능을 시켰을 때만 써요.</p>
+            <div className="mt-4 border-t border-line pt-4 text-xs leading-relaxed">
+              <p className="font-semibold">비상업용 안내</p>
+              <p className="mt-1">
+                토이박스는 개인이 취미로 만든 비상업용 팬메이드 사이트예요. 모든 프로그램은 무료이고, 판매나 광고 수익 등
+                상업적 목적으로 이용하지 않아요.
+              </p>
+              <p className="mt-1">
+                치이카와를 비롯한 캐릭터의 저작권과 상표권은 각 권리자에게 있으며, 토이박스는 원작자·권리자와 관련이
+                없는 비공식 사이트예요.
+              </p>
+            </div>
           </div>
         </footer>
         <Analytics />

@@ -11,7 +11,7 @@ import shutil
 import sys
 import time
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PET = os.path.join(os.path.dirname(SITE), "desktop_pet")
@@ -32,15 +32,47 @@ shutil.copy2(os.path.join(PET, "ad", "desktop_pet_ad.mp4"), os.path.join(OUT, "p
 stills = os.path.join(PET, "ad", "stills")
 shots = [("scene1_80", "hello", "바탕화면에 친구들이 떨어져서 인사해요"),
          ("scene2_80", "climb", "창 위를 걷고 벽을 타요"),
-         ("scene3_80", "grow", "간식을 주면 쑥쑥 자라요"),
          ("scene4_80", "battle", "곡예도 하고 한판 승부도!"),
          ("scene5_80", "work", "뽀모도로·할 일·알림까지 든든한 비서"),
-         ("scene6_80", "lineup", "16명의 친구 중에서 골라요")]
+         ("scene6_80", "lineup", "취향대로 골라 바탕화면에 풀어 놓아요")]
 for src, name, _ in shots:
     im = Image.open(os.path.join(stills, src + ".png")).convert("RGB")
     im.resize((540, 960), Image.LANCZOS).save(os.path.join(OUT, f"{name}.webp"), quality=86)
 Image.open(os.path.join(stills, "scene1_80.png")).convert("RGB").resize((540, 960), Image.LANCZOS) \
     .save(os.path.join(OUT, "poster.webp"), quality=86)
+
+# 2-1) 캐릭터 그룹 소개 그림 (그룹마다 한 줄, 실제 캐릭터 그림으로)
+CHARS = os.path.join(PET, "chars")
+BOLD = r"C:\Windows\Fonts\malgunbd.ttf"
+groups = json.load(open(os.path.join(CHARS, "groups.json"), encoding="utf-8"))
+pics = []
+for g in groups:
+    folder = os.path.join(CHARS, g["dir"])
+    pics.append((g["name"], sorted(os.path.join(folder, f) for f in os.listdir(folder) if f.endswith(".png"))))
+total = sum(len(files) for _, files in pics)
+img = Image.new("RGB", (540, 960))
+d = ImageDraw.Draw(img)
+for y in range(960):
+    t = y / 959
+    d.line((0, y, 540, y), fill=tuple(round(a + (b - a) * t) for a, b in zip((186, 214, 255), (255, 214, 232))))
+d.text((270, 62), f"{len(pics)}그룹 · {total}명의 친구", font=ImageFont.truetype(BOLD, 44), fill="white",
+       anchor="mm", stroke_width=5, stroke_fill=(60, 45, 40))
+top, row = 112, (960 - 112 - 16) / len(pics)
+label = ImageFont.truetype(BOLD, 18)
+for i, (name, files) in enumerate(pics):
+    y = top + i * row
+    d.rounded_rectangle((16, y, 524, y + row - 8), 18, fill=(255, 252, 255))
+    d.text((30, y + 8), name, font=label, fill=(90, 75, 120))
+    step = len(files) / 6
+    for k in range(6):
+        c = Image.open(files[int(k * step)]).convert("RGBA")
+        c.thumbnail((74, 62), Image.LANCZOS)
+        img.paste(c, (round(62 + k * 83 - c.width / 2), round(y + row - 12 - c.height)), c)
+img.save(os.path.join(OUT, "groups.webp"), quality=88)
+old = os.path.join(OUT, "grow.webp")       # 간식 주기가 없어져서 더는 쓰지 않음
+if os.path.exists(old):
+    os.remove(old)
+shots.insert(1, ("", "groups", f"{len(pics)}가지 그룹, {total}명의 친구"))
 
 # 3) 아이콘 (앱 트레이 아이콘과 같은 그림) + 링크 미리보기 이미지
 sys.path.insert(0, PET)
