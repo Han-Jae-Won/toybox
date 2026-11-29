@@ -32,9 +32,9 @@ shutil.copy2(os.path.join(PET, "ad", "desktop_pet_ad.mp4"), os.path.join(OUT, "p
 stills = os.path.join(PET, "ad", "stills")
 shots = [("scene1_80", "hello", "바탕화면에 친구들이 떨어져서 인사해요"),
          ("scene2_80", "climb", "창 위를 걷고 벽을 타요"),
-         ("scene4_80", "battle", "곡예도 하고 한판 승부도!"),
-         ("scene5_80", "work", "뽀모도로·할 일·알림까지 든든한 비서"),
-         ("scene6_80", "lineup", "취향대로 골라 바탕화면에 풀어 놓아요")]
+         ("scene3_80", "battle", "곡예도 하고 한판 승부도!"),
+         ("scene4_80", "work", "뽀모도로·할 일·알림까지 든든한 비서"),
+         ("scene5_80", "lineup", "취향대로 골라 바탕화면에 풀어 놓아요")]
 for src, name, _ in shots:
     im = Image.open(os.path.join(stills, src + ".png")).convert("RGB")
     im.resize((540, 960), Image.LANCZOS).save(os.path.join(OUT, f"{name}.webp"), quality=86)
@@ -81,7 +81,7 @@ icon = pet["tray_icon_image"](256)
 icon.save(os.path.join(OUT, "icon.png"))
 icon.resize((64, 64), Image.LANCZOS).save(os.path.join(SITE, "app", "icon.png"))
 og = Image.new("RGB", (1200, 630), (236, 226, 255))
-lineup = Image.open(os.path.join(stills, "scene6_80.png")).convert("RGB")
+lineup = Image.open(os.path.join(stills, "scene5_80.png")).convert("RGB")
 crop = lineup.crop((0, 1150, 1080, 1420)).resize((1200, 300), Image.LANCZOS)
 og.paste(crop, (0, 330))
 og.paste(icon.resize((200, 200), Image.LANCZOS), (80, 70), icon.resize((200, 200), Image.LANCZOS))

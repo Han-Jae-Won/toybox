@@ -60,6 +60,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 치이카와를 비롯한 캐릭터의 저작권과 상표권은 각 권리자에게 있으며, 토이박스는 원작자·권리자와 관련이
                 없는 비공식 사이트예요.
               </p>
+              <p className="mt-1">
+                권리를 침해하는 내용이 있다면{" "}
+                <a href="mailto:hjw8393@naver.com" className="underline">hjw8393@naver.com</a> 으로 알려 주세요.
+                확인하는 대로 해당 내용을 지우거나 배포를 멈출게요.
+              </p>
             </div>
           </div>
         </footer>
