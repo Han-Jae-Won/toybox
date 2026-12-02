@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CopyButton from "@/components/CopyButton";
+import InstaPromo from "@/components/InstaPromo";
 import { formatSize, getToy, toys } from "@/data/toys";
 
 export function generateStaticParams() {
@@ -142,6 +143,8 @@ export default async function ToyPage({ params }: { params: Promise<{ slug: stri
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm">{toy.uninstall.map((u) => <li key={u}>{u}</li>)}</ol>
         </div>
       </section>
+
+      <InstaPromo className="mt-14" />
 
       <div className="mt-14 text-center">
         <a href={toy.download.url} download={toy.download.filename}

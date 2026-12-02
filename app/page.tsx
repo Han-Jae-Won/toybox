@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import InstaPromo from "@/components/InstaPromo";
 import { formatSize, toys } from "@/data/toys";
 
 export default function Home() {
@@ -69,6 +70,7 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <InstaPromo className="mt-10" />
       </section>
     </>
   );
