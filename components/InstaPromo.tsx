@@ -1,6 +1,6 @@
 // 인스타그램 홍보 배너: 프로그램이 마음에 들면 좋아요·댓글 부탁
-export const INSTAGRAM_URL = "https://www.instagram.com/hangdudjd/";
-export const INSTAGRAM_HANDLE = "@hangdudjd";
+export const INSTAGRAM_URL = "https://www.instagram.com/supermanderam/";
+export const INSTAGRAM_HANDLE = "@supermanderam";
 
 export default function InstaPromo({ className = "" }: { className?: string }) {
   return (
