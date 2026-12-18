@@ -1,31 +1,35 @@
 {
-  "size": 38562076,
-  "sha256": "FF1148D4E51A90FA0DEA6B593D92F06E7AEB4F3C4269D23F606CBCAD4D369152",
-  "built": "2026-11-29",
+  "size": 106791863,
+  "sha256": "6BD0164BA9444B2CCF25D5A7CEF656AC6FD1257FE5A139F19504DDEDACEB2382",
+  "built": "2026-12-18",
   "screenshots": [
     {
       "src": "/toys/desktop-pet/hello.webp",
-      "caption": "바탕화면에 친구들이 떨어져서 인사해요"
+      "caption": "바탕화면에 친구들이 찾아와 인사해요"
     },
     {
       "src": "/toys/desktop-pet/groups.webp",
       "caption": "8가지 그룹, 119명의 친구"
     },
     {
-      "src": "/toys/desktop-pet/climb.webp",
-      "caption": "창 위를 걷고 벽을 타요"
+      "src": "/toys/desktop-pet/sticky.webp",
+      "caption": "바탕화면 포스트잇 · 할 일·메모 양방향 연동"
     },
     {
-      "src": "/toys/desktop-pet/battle.webp",
-      "caption": "곡예도 하고 한판 승부도!"
+      "src": "/toys/desktop-pet/split.webp",
+      "caption": "멀티 모니터 이동 + 화면 2·3·4분할"
+    },
+    {
+      "src": "/toys/desktop-pet/chatbot.webp",
+      "caption": "오프라인 슈퍼 비서 챗봇 + 로컬 AI"
     },
     {
       "src": "/toys/desktop-pet/work.webp",
-      "caption": "뽀모도로·할 일·알림까지 든든한 비서"
+      "caption": "영역 캡처·한글 OCR + 뽀모도로 집중 타이머"
     },
     {
       "src": "/toys/desktop-pet/lineup.webp",
-      "caption": "취향대로 골라 바탕화면에 풀어 놓아요"
+      "caption": "8개 캐릭터 그룹과 30회 무료 체험"
     }
   ]
 }

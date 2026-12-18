@@ -75,7 +75,7 @@ export default async function ToyPage({ params }: { params: Promise<{ slug: stri
         <h2 className="font-display text-3xl">처음 실행할 때</h2>
         <ol className="mt-5 grid gap-4 sm:grid-cols-3">
           {[
-            ["내려받은 파일 실행", "DesktopPets.exe 를 두 번 클릭하면 바로 실행돼요. 설치 과정이 없어요."],
+            ["내려받은 파일 실행", "DesktopPets.zip 의 압축을 풀고 DesktopPets.exe 를 두 번 클릭하면 바로 실행돼요. 설치 과정이 없어요."],
             ["'Windows의 PC 보호' 창이 뜨면", "서명되지 않은 작은 프로그램이라 처음엔 경고가 떠요. '추가 정보' → '실행'을 누르면 돼요."],
             ["트레이 아이콘에서 시작", "작업 표시줄 오른쪽의 치이카와 아이콘을 오른쪽 클릭하면 모든 기능이 있어요. 처음 켜는 데 10초쯤 걸려요."],
           ].map(([t, d], i) => (
